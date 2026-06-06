@@ -353,12 +353,6 @@ MALSHARE_KEY=your-key bun test tests/malshare.int.js
 
 ---
 
-## Related Projects
-
-- [MalShare.com](https://malshare.com) — the service itself
-- [MalwareBazaar](https://bazaar.abuse.ch) — abuse.ch's malware repo (separate SDK: `@gutem/crawler/connectors/global/abuse-ch.js`)
-- [VirusTotal](https://virustotal.com) — multi-engine malware scanner
-
 ## License
 
 MIT © [gutem](https://github.com/gutem)
