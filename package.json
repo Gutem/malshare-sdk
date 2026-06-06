@@ -1,0 +1,65 @@
+{
+  "name": "malshare-sdk",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript SDK for the MalShare API — free malware sample repository. Works on Bun, Node.js, Deno, Cloudflare Workers.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "malshare": "./src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./src/index.d.ts"
+    },
+    "./cli": "./src/cli.js"
+  },
+  "sideEffects": false,
+  "files": [
+    "src/",
+    "dist/",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0"
+  },
+  "scripts": {
+    "dev": "bun --watch src/index.js",
+    "test": "bun test",
+    "test:node": "node --test tests/*.test.js",
+    "check-types": "tsc -p jsconfig.json --noEmit",
+    "build:types": "tsc --declaration --emitDeclarationOnly --allowJs --outDir src src/index.js",
+    "build:cjs": "bun build src/index.js --outdir dist --format cjs --target node",
+    "build": "bun run build:types && bun run build:cjs",
+    "size": "bun build src/index.js --minify | wc -c",
+    "prepublishOnly": "bun run build && bun test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gutem/malshare-sdk"
+  },
+  "license": "MIT",
+  "keywords": [
+    "malshare",
+    "malware",
+    "threat-intelligence",
+    "malware-analysis",
+    "malware-samples",
+    "infosec",
+    "cybersecurity",
+    "bun",
+    "deno",
+    "npm",
+    "sdk"
+  ],
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@playwright/test": "^1.48.0"
+  }
+}
