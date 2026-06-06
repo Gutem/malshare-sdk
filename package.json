@@ -1,6 +1,6 @@
 {
   "name": "malshare-sdk",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JavaScript/TypeScript SDK for the MalShare API — free malware sample repository. Works on Bun, Node.js, Deno, Cloudflare Workers.",
   "type": "module",
   "main": "./dist/index.cjs",
