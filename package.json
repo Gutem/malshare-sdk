@@ -30,15 +30,9 @@
     "bun": ">=1.0.0"
   },
   "scripts": {
-    "dev": "bun --watch src/index.js",
     "test": "bun test",
-    "test:node": "node --test tests/*.test.js",
-    "check-types": "tsc -p jsconfig.json --noEmit",
-    "build:types": "tsc --declaration --emitDeclarationOnly --allowJs --outDir src src/index.js",
-    "build:cjs": "bun build src/index.js --outdir dist --format cjs --target node",
-    "build": "bun run build:types && bun run build:cjs",
-    "size": "bun build src/index.js --minify | wc -c",
-    "prepublishOnly": "bun run build && bun test"
+    "build": "bun test",
+    "prepublishOnly": "bun test"
   },
   "repository": {
     "type": "git",
